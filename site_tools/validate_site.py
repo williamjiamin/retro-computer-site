@@ -37,11 +37,19 @@ def safe_path(root: Path, relative: str) -> Path:
     parsed = urlsplit(relative)
     if parsed.scheme or parsed.netloc or parsed.query or parsed.fragment or relative.startswith("/"):
         raise ValueError(f"not a plain site-local path: {relative!r}")
-    candidate = (root / unquote(parsed.path)).resolve()
-    if not candidate.is_relative_to(root.resolve()):
+    decoded = unquote(parsed.path)
+    if ("\\" in decoded or Path(decoded).is_absolute() or
+            any(ord(ch) < 32 for ch in decoded + relative) or ".." in Path(decoded).parts):
+        raise ValueError(f"invalid local asset path: {relative!r}")
+    # Check *before* resolving, including intermediate components. These
+    # checks assume a quiescent build tree, not concurrent hostile writes.
+    candidate = root.resolve()
+    for part in Path(decoded).parts:
+        candidate /= part
+        if candidate.is_symlink():
+            raise ValueError(f"site symlink forbidden: {relative!r}")
+    if not candidate.resolve().is_relative_to(root.resolve()):
         raise ValueError(f"path escapes site root: {relative!r}")
-    if candidate.is_symlink():
-        raise ValueError(f"site symlink forbidden: {relative!r}")
     return candidate
 
 
@@ -147,6 +155,10 @@ class Page(HTMLParser):
             if a.get(key):
                 # The link tag can also provide an external stylesheet.
                 role = "resource" if key in ("src", "poster", "data") or tag in ("link", "script", "source", "iframe") else "nav"
+                # The product canonical describes this document. It is not a fetched resource.
+                if (tag == "link" and key == "href" and len(attrs) == 2
+                        and a == {"rel": "canonical", "href": "https://williamjiamin.github.io/retro-computer-site/"}):
+                    role = "nav"
                 self.links.append((a[key] or "", role))
         if a.get("srcset"):
             for part in (a["srcset"] or "").split(","):
@@ -250,7 +262,11 @@ def _check_url(root: Path, from_file: Path, url: str, role: str,
     raw = url.strip()
     if not raw:
         return
-    parts = urlsplit(raw)
+    try:
+        parts = urlsplit(raw)
+    except ValueError:
+        errors.append(f"{where}: malformed URL")
+        return
     scheme = parts.scheme.lower()
     if scheme in ("https", "http", "mailto", "tel") or raw.startswith("//"):
         if role == "resource" or raw.startswith("//"):
@@ -300,10 +316,17 @@ def verify_downloads(root: Path) -> tuple[list[str], int]:
     except (OSError, UnicodeError, json.JSONDecodeError) as exc:
         return [f"malformed metadata/catalog/schema: {exc}"], 0
     errors.extend(validate_metadata(metadata))
-    if not isinstance(schema, dict) or schema.get("properties", {}).get("schema_version", {}).get("const") != 1:
+    if errors:
+        return errors, 0  # Never dereference fields after shape validation fails.
+    props = schema.get("properties") if isinstance(schema, dict) else None
+    version = props.get("schema_version") if isinstance(props, dict) else None
+    constant = version.get("const") if isinstance(version, dict) else None
+    if type(constant) is not int or constant != 1:
         errors.append("metadata schema file is not schema v1")
     expected = {item["path"]: item for item in metadata.get("downloads", []) if isinstance(item, dict) and isinstance(item.get("path"), str)}
-    if not isinstance(catalog, dict) or catalog.get("schema_version") != 1 or not isinstance(catalog.get("files"), list):
+    if not isinstance(catalog, dict) or type(catalog.get("schema_version")) is not int:
+        return errors + ["catalog structure invalid"], 0
+    if catalog["schema_version"] != 1 or not isinstance(catalog.get("files"), list):
         return errors + ["catalog structure invalid"], 0
     if set(catalog) != {"schema_version", "files", "license"} or catalog.get("license") != "CC0-1.0":
         errors.append("catalog license/field contract invalid")
@@ -339,8 +362,8 @@ def verify_downloads(root: Path) -> tuple[list[str], int]:
     if observed != set(expected):
         errors.append("catalog downloads differ from metadata downloads")
     try:
-        lines = set(sums_file.read_text(encoding="utf-8").splitlines())
-        if lines != expected_sums:
+        lines = sums_file.read_text(encoding="utf-8").splitlines()
+        if len(lines) != len(expected_sums) or set(lines) != expected_sums:
             errors.append("download SHA256SUMS.txt differs from computed digests")
     except (OSError, UnicodeError) as exc:
         errors.append(f"invalid checksum list: {exc}")
@@ -360,8 +383,18 @@ def audit(root: Path) -> dict[str, object]:
     errors: list[str] = []
     if not root.is_dir() or not (root / "index.html").is_file():
         return {"ok": False, "errors": ["site root or index.html does not exist"], "counts": {}}
-    link_errors, counts = verify_links(root)
-    checksum_errors, counts_download = verify_downloads(root)
+    # Validate the complete tree before opening HTML, CSS, SVG, or
+    # download files. Do not parse a file outside the staging directory.
+    try:
+        for entry in root.rglob("*"):
+            if entry.is_symlink():
+                return {"ok": False, "errors": [f"site symlink forbidden: {entry.relative_to(root)}"], "counts": {}}
+            if not (entry.is_file() or entry.is_dir()):
+                return {"ok": False, "errors": [f"nonregular entry: {entry.relative_to(root)}"], "counts": {}}
+        link_errors, counts = verify_links(root)
+        checksum_errors, counts_download = verify_downloads(root)
+    except (OSError, ValueError, RecursionError) as exc:
+        return {"ok": False, "errors": [f"site validation failed: {exc}"], "counts": {}}
     errors.extend(link_errors)
     errors.extend(checksum_errors)
     counts["verified_downloads"] = counts_download
