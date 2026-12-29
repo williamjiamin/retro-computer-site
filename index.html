@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="./site_tools/assets/mark.svg">
 <title>Retro Computer</title><meta name="description" content="Retro Computer for iPhone, iPad and Mac — a museum of five period rooms and thirteen working retro desktops.">
 <link rel="canonical" href="https://williamjiamin.github.io/retro-computer-site/">
 <meta property="og:type" content="website">
@@ -12,12 +13,29 @@
 @media (prefers-color-scheme:dark){:root{--ink:#ece7dc;--sub:#a59f93;--paper:#16150f;--line:#38352d;--accent:#5cc4a6}}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif}
 main{max-width:760px;margin:0 auto;padding:40px 16px 64px}h1{font-size:32px;line-height:1.2;margin:0 0 8px}h2{font-size:20px;margin:36px 0 8px;border-top:1px solid var(--line);padding-top:24px}
-a{color:var(--accent)}p.lead{color:var(--sub);font-size:18px;margin-top:0}nav{display:flex;gap:16px;flex-wrap:wrap;margin:0 0 28px;font-size:15px}
+a{color:var(--accent)}p.lead{color:var(--sub);font-size:18px;margin-top:0}nav{display:flex;gap:8px 20px;flex-wrap:wrap;margin:0 0 28px;font-size:15px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:18px}
 ul{padding-left:20px}li{margin:4px 0}table{border-collapse:collapse;width:100%;font-size:14px;display:block;overflow-x:auto}td,th{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
 code{font-size:14px}.apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;padding:0;list-style:none}.apps li{border:1px solid var(--line);padding:10px 12px;margin:0}
 footer{color:var(--sub);font-size:14px;margin-top:48px;border-top:1px solid var(--line);padding-top:16px}
+nav a:first-child{font-weight:700;text-decoration:none;margin-right:auto;color:var(--ink)}
+nav a{padding:5px 0}
+.press-intro{color:var(--sub);margin:4px 0 16px}
+details{border:1px solid var(--line);border-radius:10px;margin:10px 0}
+summary{padding:12px 16px;cursor:pointer;color:var(--accent);font-weight:600}
+summary span{font-size:14px;font-weight:400;color:var(--sub);float:right}
+.screens{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 12px;padding:4px 16px 16px}
+.screens.landscape{grid-template-columns:repeat(2,minmax(0,1fr))}
+.screens a{display:block;font-size:14px;text-underline-offset:3px}
+.screens img{display:block;width:100%;height:auto;border-radius:6px;margin-bottom:6px}
+@media(max-width:600px){
+  main{padding-top:20px}
+  nav{gap:4px 16px;margin-bottom:22px;padding-bottom:10px}
+  nav a:first-child{flex-basis:100%}
+  .screens{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .screens.landscape{grid-template-columns:1fr}
+}
 </style></head><body><main>
-<nav><a href="./">Retro Computer</a><a href="./#support">Support</a><a href="./privacy-policy.html">Privacy Policy</a><a href="./#apps">More apps</a></nav>
+<nav><a href="./">Retro Computer</a><a href="#press">Press</a><a href="./#support">Support</a><a href="./privacy-policy.html">Privacy Policy</a><a href="./#apps">More apps</a></nav>
 <h1>Retro Computer</h1>
 <p class="lead">A retro desktop for iPhone, iPad and Mac. It opens in a 3D museum of five period rooms — a sixties machine room, an eighties study, a nineties office, a turn-of-the-century loft and a studio of today. Step up to any computer and you are inside it.</p>
 <ul>
@@ -28,6 +46,47 @@ footer{color:var(--sub);font-size:14px;margin-top:48px;border-top:1px solid var(
 <li>No ads, no tracking, no account.</li>
 </ul>
 <p><a href="#support" data-retro-route="availability">Ask about app availability</a></p>
+<h2 id="press">Press gallery</h2>
+<p class="press-intro">Choose a device, then open a screenshot for the full-size PNG.</p>
+<details open>
+  <summary>Mac <span>2880 × 1800 px</span></summary>
+  <div class="screens landscape">
+    <a href="./press/mac-01-museum.png"><img src="./press/mac-01-museum.png" width="2880" height="1800" loading="lazy" alt="The Office exhibit with a desk, a chair and a computer by a potted tree on Mac">The Office</a>
+    <a href="./press/mac-02-dive.png"><img src="./press/mac-02-dive.png" width="2880" height="1800" loading="lazy" alt="Close view of the Retro/84 monitor opening onto a grayscale desktop on Mac">Inside the computer</a>
+    <a href="./press/mac-03-desktop.png"><img src="./press/mac-03-desktop.png" width="2880" height="1800" loading="lazy" alt="Era chooser showing desktop themes with different window and menu styles on Mac">Desktop eras</a>
+    <a href="./press/mac-04-games.png"><img src="./press/mac-04-games.png" width="2880" height="1800" loading="lazy" alt="Games window with illustrated covers for three games on a pale blue desktop on Mac">Game shelf</a>
+    <a href="./press/mac-05-console.png"><img src="./press/mac-05-console.png" width="2880" height="1800" loading="lazy" alt="Orbit Duel title screen with green vector lettering and arrow controls on Mac">Orbit Duel</a>
+    <a href="./press/mac-06-chat.png"><img src="./press/mac-06-chat.png" width="2880" height="1800" loading="lazy" alt="On-device assistant conversation in a blue desktop window on Mac">Local assistant</a>
+    <a href="./press/mac-07-terminal.png"><img src="./press/mac-07-terminal.png" width="2880" height="1800" loading="lazy" alt="Paper teletype beside reel-to-reel drives in the Terminal Room on Mac">The Terminal Room</a>
+    <a href="./press/mac-08-studio.png"><img src="./press/mac-08-studio.png" width="2880" height="1800" loading="lazy" alt="Modern desk and monitor against the wooden slats of the Studio exhibit on Mac">The Studio</a>
+  </div>
+</details>
+<details>
+  <summary>iPad <span>2064 × 2752 px</span></summary>
+  <div class="screens">
+    <a href="./press/ipad-01-museum.png"><img src="./press/ipad-01-museum.png" width="2064" height="2752" loading="lazy" alt="The Office exhibit with a desk, a chair and a computer by a potted tree on iPad">The Office</a>
+    <a href="./press/ipad-02-dive.png"><img src="./press/ipad-02-dive.png" width="2064" height="2752" loading="lazy" alt="Close view of the Retro/84 monitor opening onto a grayscale desktop on iPad">Inside the computer</a>
+    <a href="./press/ipad-03-desktop.png"><img src="./press/ipad-03-desktop.png" width="2064" height="2752" loading="lazy" alt="Era chooser showing desktop themes with different window and menu styles on iPad">Desktop eras</a>
+    <a href="./press/ipad-04-games.png"><img src="./press/ipad-04-games.png" width="2064" height="2752" loading="lazy" alt="Games window with illustrated covers for three games on a pale blue desktop on iPad">Game shelf</a>
+    <a href="./press/ipad-05-console.png"><img src="./press/ipad-05-console.png" width="2064" height="2752" loading="lazy" alt="Orbit Duel title screen with green vector lettering and arrow controls on iPad">Orbit Duel</a>
+    <a href="./press/ipad-06-chat.png"><img src="./press/ipad-06-chat.png" width="2064" height="2752" loading="lazy" alt="On-device assistant conversation in a blue desktop window on iPad">Local assistant</a>
+    <a href="./press/ipad-07-terminal.png"><img src="./press/ipad-07-terminal.png" width="2064" height="2752" loading="lazy" alt="Paper teletype beside reel-to-reel drives in the Terminal Room on iPad">The Terminal Room</a>
+    <a href="./press/ipad-08-studio.png"><img src="./press/ipad-08-studio.png" width="2064" height="2752" loading="lazy" alt="Modern desk and monitor against the wooden slats of the Studio exhibit on iPad">The Studio</a>
+  </div>
+</details>
+<details>
+  <summary>iPhone <span>1320 × 2868 px</span></summary>
+  <div class="screens">
+    <a href="./press/iphone-01-museum.png"><img src="./press/iphone-01-museum.png" width="1320" height="2868" loading="lazy" alt="The Office exhibit with a desk, a chair and a computer by a potted tree on iPhone">The Office</a>
+    <a href="./press/iphone-02-dive.png"><img src="./press/iphone-02-dive.png" width="1320" height="2868" loading="lazy" alt="Close view of the Retro/84 monitor opening onto a grayscale desktop on iPhone">Inside the computer</a>
+    <a href="./press/iphone-03-desktop.png"><img src="./press/iphone-03-desktop.png" width="1320" height="2868" loading="lazy" alt="Era chooser showing desktop themes with different window and menu styles on iPhone">Desktop eras</a>
+    <a href="./press/iphone-04-games.png"><img src="./press/iphone-04-games.png" width="1320" height="2868" loading="lazy" alt="Games window with illustrated covers for three games on a pale blue desktop on iPhone">Game shelf</a>
+    <a href="./press/iphone-05-console.png"><img src="./press/iphone-05-console.png" width="1320" height="2868" loading="lazy" alt="Orbit Duel title screen with green vector lettering and arrow controls on iPhone">Orbit Duel</a>
+    <a href="./press/iphone-06-chat.png"><img src="./press/iphone-06-chat.png" width="1320" height="2868" loading="lazy" alt="On-device assistant conversation in a blue desktop window on iPhone">Local assistant</a>
+    <a href="./press/iphone-07-terminal.png"><img src="./press/iphone-07-terminal.png" width="1320" height="2868" loading="lazy" alt="Paper teletype beside reel-to-reel drives in the Terminal Room on iPhone">The Terminal Room</a>
+    <a href="./press/iphone-08-studio.png"><img src="./press/iphone-08-studio.png" width="1320" height="2868" loading="lazy" alt="Modern desk and monitor against the wooden slats of the Studio exhibit on iPhone">The Studio</a>
+  </div>
+</details>
 <h2 id="support">Support</h2>
 <p>Questions, problems or ideas — write or call, and we answer within two working days.</p>
 <ul>
@@ -35,6 +94,7 @@ footer{color:var(--sub);font-size:14px;margin-top:48px;border-top:1px solid var(
 <li>Phone: <a href="tel:+8615906678969">+86 159 0667 8969</a></li>
 <li>Developer: LIPAI WANG</li>
 </ul>
+<p><a href="./SUPPORT.md">Support guide (Markdown)</a></p>
 <h2>Common questions</h2>
 <ul>
 <li><strong>The assistant.</strong> A model is built into the app and answers with no network at all. More open models download from Chooser ▸ Local Model. On a Mac the Chooser also offers Apple Intelligence, a local Ollama server, or a cloud provider with your own API key (Pro).</li>
@@ -44,8 +104,9 @@ footer{color:var(--sub);font-size:14px;margin-top:48px;border-top:1px solid var(
 <li><strong>No sound.</strong> Check Control Panel ▸ Sounds and, on iPhone, the silent switch.</li>
 </ul>
 <h2>Privacy</h2>
-<p>Retro Computer collects no data: no account, no analytics, no ads, no tracking. Read the <a href="./privacy-policy.html">privacy policy</a>.</p>
+<p>Retro Computer collects no data: no account, no analytics, no ads, no tracking. Read the <a href="./privacy-policy.html">privacy policy</a> or open the <a href="./PRIVACY.md">Markdown version</a>.</p>
 <h2 id="apps">More apps by LIPAI WANG</h2>
+<p><a href="https://rippaxlabs.com/products/">Explore the RippaX Labs catalogue</a></p>
 <ul class="apps">
 <li><a href="https://apps.apple.com/app/id6789924663">SimpleMath — Kids Math</a></li>
 <li><a href="https://apps.apple.com/app/id6759453900">Simple Bible Reader Pro</a></li>
